@@ -1,0 +1,47 @@
+name: Build & Release
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract version
+        id: version
+        run: |
+          VERSION=$(grep '^version=' module.prop | cut -d'=' -f2)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Build ZIP
+        run: |
+          zip set_device_name.zip \
+            module.prop \
+            service.sh \
+            action.sh \
+            device_name.txt \
+            description.html
+
+      - name: Generate update.json
+        run: |
+          cat > update.json <<EOF
+          {
+            "version": "${{ steps.version.outputs.version }}",
+            "zipurl": "https://github.com/${{ github.repository }}/releases/download/v${{ steps.version.outputs.version }}/set_device_name.zip"
+          }
+          EOF
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: "v${{ steps.version.outputs.version }}"
+          files: |
+            set_device_name.zip
+            update.json
+          draft: false
+          prerelease: false   
