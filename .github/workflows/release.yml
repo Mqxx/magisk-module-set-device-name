@@ -31,7 +31,7 @@ jobs:
           cat > update.json <<EOF
           {
             "version": "${{ steps.version.outputs.version }}",
-            "zipurl": "https://github.com/${{ github.repository }}/releases/download/v${{ steps.version.outputs.version }}/set_device_name.zip"
+            "zipurl": "https://github.com/magisk-module-set-device-name/releases/download/v${{ steps.version.outputs.version }}/set_device_name.zip"
           }
           EOF
 
