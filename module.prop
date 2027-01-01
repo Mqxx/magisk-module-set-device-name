@@ -3,4 +3,4 @@ name=Set Device Name
 version=0.1.0
 author=Mqxx
 description=Sets device name persistently on boot
-updateUrl=https://github.com/Mqxx/set_device_name/releases/latest/download/update.json   
+updateUrl=https://github.com/Mqxx/magisk-module-set-device-name/releases/latest/download/update.json   

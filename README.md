@@ -8,7 +8,7 @@ Solves the problem of Amazon resetting the name after every reboot.
 - Simply edit `device_name.txt` to change the name
 
 ## Installation
-1. Download [set_device_name.zip](https://github.com/Mqxx/set_device_name/releases/latest) from the releases section
+1. Download [set_device_name.zip](https://github.com/Mqxx/magisk-module-set-device-name/releases/latest) from the releases section
 2. Push to device: `adb push set_device_name.zip /sdcard/`
 3. Install: `adb shell su -c "magisk --install-module /sdcard/set_device_name.zip"`
 4. Reboot: `adb reboot`
