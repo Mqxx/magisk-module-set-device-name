@@ -4,7 +4,7 @@ Solves the problem of Amazon resetting the name after every reboot.
 
 ## Features
 - Sets the device name on every boot (survives reboots & OTA updates)
-- Apply immediately without reboot (via ▶ in Magisk Manager)
+- Apply immediately without reboot (via ▸ in Magisk Manager)
 - Simply edit `device_name.txt` to change the name
 
 ## Installation
@@ -30,7 +30,7 @@ adb shell su -c "sh /data/adb/modules/set_device_name/action.sh"
 ```
 
 ### Via File Manager (Mixplorer, Solid Explorer)
-Edit `/data/adb/modules/set_device_name/device_name.txt` -> save -> tap ▶ in Magisk Manager
+Edit `/data/adb/modules/set_device_name/device_name.txt` -> save -> tap ▸ in Magisk Manager
 
 ## Requirements
 - Fire OS 7/8
